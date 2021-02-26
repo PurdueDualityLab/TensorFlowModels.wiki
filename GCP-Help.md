@@ -17,13 +17,13 @@ export TPU_NAME=fat-boy
 export BRANCH_NAME=yolo_debug
 export EXPERIMENT_NAME=yolov4-coco-tpuV2-256
 export MODEL_DIR=$EXPERIMENT_NAME
-export LOG_FILE=yolo-tpuV2-256
+export LOG_FILE=$EXPERIMENT_NAME
 
 git clone https://github.com/PurdueCAM2Project/TensorFlowModels
 cd TensorFlowModels
 git checkout $BRANCH_NAME
 pip install -r yolo/requirements.txt
-nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/$EXPERIMENT_NAME.yaml --model_dir='gs://tensorflow2/$MODEL_DIR' > $LOG_FILE &
+nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/$EXPERIMENT_NAME.yaml --model_dir="gs://tensorflow2/$MODEL_DIR" > $LOG_FILE &
 tail -f $LOG_FILE
 ```
 
@@ -39,16 +39,18 @@ ctpu up --tpu-size=$TPU_SIZE --name=$VM_NAME --project=$PROJECT_NAME --zone=$TPU
 ```
 Inside the VM:
 ```sh
+export VM_NAME=yolo
+export TPU_NAME=$VM_NAME
 export BRANCH_NAME=yolo_debug
 export EXPERIMENT_NAME=yolov4-coco-tpuV2-256
 export MODEL_DIR=$EXPERIMENT_NAME
-export LOG_FILE=yolo-tpuV2-256
+export LOG_FILE=$EXPERIMENT_NAME
 
 git clone https://github.com/PurdueCAM2Project/TensorFlowModels
 cd TensorFlowModels
 git checkout $BRANCH_NAME
 pip install -r yolo/requirements.txt
-nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/$EXPERIMENT_NAME.yaml --model_dir='gs://tensorflow2/$MODEL_DIR' > $LOG_FILE &
+nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/$EXPERIMENT_NAME.yaml --model_dir="gs://tensorflow2/$MODEL_DIR" > $LOG_FILE &
 tail -f $LOG_FILE
 ```
 
