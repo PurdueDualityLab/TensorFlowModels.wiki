@@ -1,0 +1,87 @@
+# General Use Case (Creating the VM and TPU) in Google Cloud shell
+Get the `$PROJECT_NAME` from your team leader.
+
+## To create a VM for an existing TPU
+```sh
+export PROJECT_NAME=$PROJECT_NAME
+export VM_NAME=yolo
+export CPU_SIZE=e2-standard-16
+gcloud config set project $PROJECT_NAME
+
+ctpu up --vm-only --name=$VM_NAME --project=$PROJECT_NAME --zone=us-central1-a --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
+```
+Inside the VM:
+```sh
+export TPU_NAME=fat-boy
+export BRANCH_NAME=yolo_debug
+
+git clone https://github.com/PurdueCAM2Project/TensorFlowModels
+git checkout $BRANCH_NAME
+nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/yolov4-coco-tpuV2-256.yaml --model_dir='gs://tensorflow2/yolov4-coco-tpuV2-256' > yolo-tpuV2-256 &
+```
+
+## To create a VM and a TPU at the same time
+```sh
+export PROJECT_NAME=$PROJECT_NAME
+export VM_NAME=yolo
+export TPU_SIZE=v2-64
+export CPU_SIZE=e2-standard-16
+gcloud config set project $PROJECT_NAME
+ctpu up -tpu-size=$TPU_SIZE --name=$VM_NAME --project=$PROJECT_NAME --zone=us-central1-a --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
+```
+Inside the VM:
+```sh
+export BRANCH_NAME=yolo_debug
+
+git clone https://github.com/PurdueCAM2Project/TensorFlowModels
+git checkout $BRANCH_NAME
+nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/yolov4-coco-tpuV2-256.yaml --model_dir='gs://tensorflow2/yolov4-coco-tpuV2-256' > yolo-tpuV2-256 &
+```
+
+
+# Installing Google Cloud SDK (Optional)
+Follow the instructions here: https://cloud.google.com/sdk/docs/install
+
+# Creating VMs and TPUs in CGP
+First, read through Google's documentation for creating and deleting TPUs
+and linking buckets to the VM. This will show how to do this in the GCP console,
+in your Terminal, and the Cloud Shell (cptu commands).
+
+https://cloud.google.com/tpu/docs/creating-deleting-tpus
+
+# Authorize the TPU to edit GCP buckets
+https://cloud.google.com/tpu/docs/storage-buckets
+
+Run the command in GCP shell
+```sh
+gcloud beta services identity create --service tpu.googleapis.com --project $PROJECT_NAME
+```
+
+# Creating an SSH Key (only need to do once per project)
+https://cloud.google.com/compute/docs/instances/adding-removing-ssh-keys#createsshkeys
+
+Logging in with the SSH UI interface in the GCP will create a new user for your
+personal account. That is fine with the cam2tensorflow account, but if you want
+to use your personal account, you need to make your own key to access the
+cam2tensorflow account.
+
+```sh
+ssh-keygen -t rsa -f ~/.ssh/gcp -C cam2tensorflow
+```
+
+Add your generated ~/.ssh/gcp.pub to the metadata
+https://console.cloud.google.com/compute/metadata
+
+# Creating VMs and TPUs in Python (Optional)
+## Creating an IAM key
+https://cloud.google.com/iam/docs/creating-managing-service-account-keys
+
+Go here, click on the developer service account and create a key for the
+service account.
+https://console.cloud.google.com/iam-admin/serviceaccounts
+
+```sh
+pip install google-cloud-storage
+```
+
+TODO: Understand the Python
