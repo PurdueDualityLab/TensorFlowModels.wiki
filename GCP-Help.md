@@ -16,8 +16,11 @@ export TPU_NAME=fat-boy
 export BRANCH_NAME=yolo_debug
 
 git clone https://github.com/PurdueCAM2Project/TensorFlowModels
+cd TensorFlowModels
 git checkout $BRANCH_NAME
+pip install -r yolo/requirements.txt
 nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/yolov4-coco-tpuV2-256.yaml --model_dir='gs://tensorflow2/yolov4-coco-tpuV2-256' > yolo-tpuV2-256 &
+tail -f yolo-tpuV2-256
 ```
 
 ## To create a VM and a TPU at the same time
@@ -34,8 +37,11 @@ Inside the VM:
 export BRANCH_NAME=yolo_debug
 
 git clone https://github.com/PurdueCAM2Project/TensorFlowModels
+cd TensorFlowModels
 git checkout $BRANCH_NAME
+pip install -r yolo/requirements.txt
 nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/yolov4-coco-tpuV2-256.yaml --model_dir='gs://tensorflow2/yolov4-coco-tpuV2-256' > yolo-tpuV2-256 &
+tail -f yolo-tpuV2-256
 ```
 
 
@@ -49,7 +55,7 @@ in your Terminal, and the Cloud Shell (cptu commands).
 
 https://cloud.google.com/tpu/docs/creating-deleting-tpus
 
-# Authorize the TPU to edit GCP buckets
+# Authorize the TPU to edit GCP buckets (only need to do once per project)
 https://cloud.google.com/tpu/docs/storage-buckets
 
 Run the command in GCP shell
