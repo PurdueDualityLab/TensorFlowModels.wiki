@@ -47,6 +47,7 @@ tail -f yolo-tpuV2-256
 
 # Installing Google Cloud SDK (Optional)
 Follow the instructions here: https://cloud.google.com/sdk/docs/install
+Then download `ctpu` to the bin folder in the Cloud SDK from this Git repo: https://github.com/tensorflow/tpu/blob/master/tools/ctpu/README.md
 
 # Creating VMs and TPUs in CGP
 First, read through Google's documentation for creating and deleting TPUs
