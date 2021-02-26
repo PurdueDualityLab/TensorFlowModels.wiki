@@ -6,21 +6,25 @@ Get the `$PROJECT_NAME` from your team leader.
 export PROJECT_NAME=$PROJECT_NAME
 export VM_NAME=yolo
 export CPU_SIZE=e2-standard-16
+export TPU_ZONE=us-central1-a
 gcloud config set project $PROJECT_NAME
 
-ctpu up --vm-only --name=$VM_NAME --project=$PROJECT_NAME --zone=us-central1-a --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
+ctpu up --vm-only --name=$VM_NAME --project=$PROJECT_NAME --zone=$ZONE --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
 ```
 Inside the VM:
 ```sh
 export TPU_NAME=fat-boy
 export BRANCH_NAME=yolo_debug
+export EXPERIMENT_NAME=yolov4-coco-tpuV2-256
+export MODEL_DIR=$EXPERIMENT_NAME
+export LOG_FILE=yolo-tpuV2-256
 
 git clone https://github.com/PurdueCAM2Project/TensorFlowModels
 cd TensorFlowModels
 git checkout $BRANCH_NAME
 pip install -r yolo/requirements.txt
-nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/yolov4-coco-tpuV2-256.yaml --model_dir='gs://tensorflow2/yolov4-coco-tpuV2-256' > yolo-tpuV2-256 &
-tail -f yolo-tpuV2-256
+nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/$EXPERIMENT_NAME.yaml --model_dir='gs://tensorflow2/$MODEL_DIR' > $LOG_FILE &
+tail -f $LOG_FILE
 ```
 
 ## To create a VM and a TPU at the same time
@@ -29,19 +33,23 @@ export PROJECT_NAME=$PROJECT_NAME
 export VM_NAME=yolo
 export TPU_SIZE=v2-64
 export CPU_SIZE=e2-standard-16
+export TPU_ZONE=us-central1-a
 gcloud config set project $PROJECT_NAME
-ctpu up -tpu-size=$TPU_SIZE --name=$VM_NAME --project=$PROJECT_NAME --zone=us-central1-a --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
+ctpu up -tpu-size=$TPU_SIZE --name=$VM_NAME --project=$PROJECT_NAME --zone=$TPU_ZONE --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
 ```
 Inside the VM:
 ```sh
 export BRANCH_NAME=yolo_debug
+export EXPERIMENT_NAME=yolov4-coco-tpuV2-256
+export MODEL_DIR=$EXPERIMENT_NAME
+export LOG_FILE=yolo-tpuV2-256
 
 git clone https://github.com/PurdueCAM2Project/TensorFlowModels
 cd TensorFlowModels
 git checkout $BRANCH_NAME
 pip install -r yolo/requirements.txt
-nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/yolov4-coco-tpuV2-256.yaml --model_dir='gs://tensorflow2/yolov4-coco-tpuV2-256' > yolo-tpuV2-256 &
-tail -f yolo-tpuV2-256
+nohup python3 -m yolo.train_vm --mode=train_and_eval --experiment=yolo_custom --config_file=yolo/configs/experiments/$EXPERIMENT_NAME.yaml --model_dir='gs://tensorflow2/$MODEL_DIR' > $LOG_FILE &
+tail -f $LOG_FILE
 ```
 
 
