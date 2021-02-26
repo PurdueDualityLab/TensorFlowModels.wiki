@@ -9,7 +9,7 @@ export CPU_SIZE=e2-standard-16
 export TPU_ZONE=us-central1-a
 gcloud config set project $PROJECT_NAME
 
-ctpu up --vm-only --name=$VM_NAME --project=$PROJECT_NAME --zone=$ZONE --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
+ctpu up --vm-only --name=$VM_NAME --project=$PROJECT_NAME --zone=$TPU_ZONE --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
 ```
 Inside the VM:
 ```sh
@@ -35,7 +35,7 @@ export TPU_SIZE=v2-64
 export CPU_SIZE=e2-standard-16
 export TPU_ZONE=us-central1-a
 gcloud config set project $PROJECT_NAME
-ctpu up -tpu-size=$TPU_SIZE --name=$VM_NAME --project=$PROJECT_NAME --zone=$TPU_ZONE --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
+ctpu up --tpu-size=$TPU_SIZE --name=$VM_NAME --project=$PROJECT_NAME --zone=$TPU_ZONE --disk-size-gb=50 --machine-type=$CPU_SIZE --tf-version=2.4.1
 ```
 Inside the VM:
 ```sh
